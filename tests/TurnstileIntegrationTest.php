@@ -14,7 +14,7 @@ final class TurnstileIntegrationTest extends TestCase {
             client: new Psr18Client(),
             secretKey: '1x0000000000000000000000000000000AA',
         ))
-        ->verify('token', '127.0.0.1')
+        ->verify('XXXX.DUMMY.TOKEN.XXXX', '127.0.0.1')
         ;
 
         $this->assertTrue($response->success);
@@ -34,7 +34,7 @@ final class TurnstileIntegrationTest extends TestCase {
             secretKey: '1x0000000000000000000000000000000AA',
         ))
         ->verify(
-            token: 'token',
+            token: 'XXXX.DUMMY.TOKEN.XXXX',
             challengeTimeout: 30,
         )
         ;
@@ -49,7 +49,7 @@ final class TurnstileIntegrationTest extends TestCase {
             secretKey: '1x0000000000000000000000000000000AA',
         ))
         ->verify(
-            token: 'token',
+            token: 'XXXX.DUMMY.TOKEN.XXXX',
             challengeTimeout: -30,
         )
         ;
@@ -68,7 +68,7 @@ final class TurnstileIntegrationTest extends TestCase {
             secretKey: '1x0000000000000000000000000000000AA',
         ))
         ->verify(
-            token: 'token',
+            token: 'XXXX.DUMMY.TOKEN.XXXX',
             expectedHostname: 'example.com',
         )
         ;
@@ -86,7 +86,7 @@ final class TurnstileIntegrationTest extends TestCase {
             secretKey: '1x0000000000000000000000000000000AA',
         ))
         ->verify(
-            token: 'token',
+            token: 'XXXX.DUMMY.TOKEN.XXXX',
             expectedHostname: 'localhost',
         )
         ;
