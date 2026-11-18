@@ -94,7 +94,7 @@ final class ErrorCodeTest extends TestCase {
                 'missing-input-response' => 'Ensure token is included',
                 'invalid-input-response' => 'User should retry the challenge',
                 'bad-request' => 'Check request format and parameters',
-                'timeout-or-duplicate' => 'Each token can only be used once',
+                'timeout-or-duplicate' => 'Generate a new token for a new validation request',
                 'internal-error' => 'Retry the request',
                 'challenge-timeout' => 'User should retry the challenge',
                 'hostname-mismatch' => 'Check hostname where the challenge was served',

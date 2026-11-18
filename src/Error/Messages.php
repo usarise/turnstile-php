@@ -37,7 +37,7 @@ final class Messages {
         Codes::MISSING_INPUT_RESPONSE => 'Ensure token is included',
         Codes::INVALID_INPUT_RESPONSE => 'User should retry the challenge',
         Codes::BAD_REQUEST => 'Check request format and parameters',
-        Codes::TIMEOUT_OR_DUPLICATE => 'Each token can only be used once',
+        Codes::TIMEOUT_OR_DUPLICATE => 'Generate a new token for a new validation request',
         Codes::INTERNAL_ERROR => 'Retry the request',
         Codes::CHALLENGE_TIMEOUT => 'User should retry the challenge',
         Codes::HOSTNAME_MISMATCH => 'Check hostname where the challenge was served',
