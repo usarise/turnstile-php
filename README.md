@@ -116,17 +116,26 @@ if ($token = $_POST[Turnstile::RESPONSE_KEY] ?? null) {
 </body>
 </html>
 ```
-#### Response to string
-```php
-var_dump((string) $response);
-```
-#### Response to array
+#### Response object to array
+Array of processed json data based on properties of `Response` class:
+`success`, `errorCodes`, `challengeTs`, `hostname`, `action`, `cdata`, `metadata`, `messages`
 ```php
 var_dump($response->toArray());
 ```
-#### Response object to array
+#### Response to array
+Decoded json data
 ```php
-var_dump($response->toArray(strict: true));
+var_dump($response->jsonSerialize());
+```
+#### Response to string
+String with raw json data
+```php
+var_dump((string) $response);
+```
+#### Response to json formatted string
+String with formatted json data
+```php
+echo json_encode($response, JSON_PRETTY_PRINT);
 ```
 
 ## Usage `Turnstile`
@@ -541,19 +550,24 @@ Any implementation `Psr\Http\Message\ResponseInterface`
 ```php
 $response->httpResponse
 ```
+#### Object to array
+Array of processed json data based on properties of `Response` class:
+`success`, `errorCodes`, `challengeTs`, `hostname`, `action`, `cdata`, `metadata`, `messages`
+```php
+$response->toArray()
+```
+#### To array
+Decoded json data
+```php
+$response->jsonSerialize()
+```
 #### To string
 String with raw json data
 ```php
 (string) $response
 ```
-#### To array
-Decoded json data
+#### To json formatted string
+String with formatted json data
 ```php
-$response->toArray()
-```
-#### Object to array
-Array of processed json data based on properties of `Response` class:
-`success`, `errorCodes`, `challengeTs`, `hostname`, `action`, `cdata`, `metadata`, `messages`
-```php
-$response->toArray(strict: true)
+json_encode($response, JSON_PRETTY_PRINT)
 ```

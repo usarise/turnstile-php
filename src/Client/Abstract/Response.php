@@ -9,7 +9,7 @@ use Psr\Http\Message\ResponseInterface;
 /**
  * @api
  */
-abstract class Response implements \Stringable {
+abstract class Response implements \JsonSerializable, \Stringable {
     /**
      * @param array<string, mixed> $jsonDecode
      */
@@ -24,14 +24,18 @@ abstract class Response implements \Stringable {
     /**
      * @return array<string, mixed>
      */
-    final public function toArray(bool $strict = false): array {
-        return match ($strict) {
-            true => \array_slice(
-                array: get_object_vars($this),
-                offset: 3,
-            ),
-            default => $this->jsonDecode,
-        };
+    final public function toArray(): array {
+        return \array_slice(
+            array: get_object_vars($this),
+            offset: 3,
+        );
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    final public function jsonSerialize(): array {
+        return $this->jsonDecode;
     }
 
     final public function __toString(): string {

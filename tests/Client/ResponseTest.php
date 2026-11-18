@@ -12,7 +12,7 @@ use Turnstile\Client\Response;
 final class ResponseTest extends TestCase {
     public function testDecodeSimple(): void {
         $createResponse = $this->createResponse(
-            '{"success": true}',
+            '{"success":true}',
         );
 
         $responseDecode = Response::decode(
@@ -46,10 +46,6 @@ final class ResponseTest extends TestCase {
         );
 
         $this->assertSame(
-            ['success' => true],
-            $responseDecode->toArray(),
-        );
-        $this->assertSame(
             [
                 'success' => true,
                 'errorCodes' => [],
@@ -60,10 +56,19 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $responseDecode->toArray(strict: true),
+            $responseDecode->toArray(),
+        );
+
+        $this->assertSame(
+            "{\n\u{0020}\u{0020}\u{0020}\u{0020}\"success\":\u{0020}true\n}",
+            json_encode($responseDecode, JSON_PRETTY_PRINT),
         );
         $this->assertSame(
-            '{"success": true}',
+            ['success' => true],
+            $responseDecode->jsonSerialize(),
+        );
+        $this->assertSame(
+            '{"success":true}',
             (string) $responseDecode,
         );
     }
@@ -136,7 +141,7 @@ final class ResponseTest extends TestCase {
                 'cdata' => 'sessionid-123456789',
                 'metadata' => ['ephemeral_id' => 'x:9f78e0ed210960d7693b167e'],
             ],
-            $responseDecode->toArray(),
+            $responseDecode->jsonSerialize(),
         );
         $this->assertSame(
             [
@@ -149,7 +154,7 @@ final class ResponseTest extends TestCase {
                 'metadata' => ['ephemeral_id' => 'x:9f78e0ed210960d7693b167e'],
                 'messages' => ['Test error.'],
             ],
-            $responseDecode->toArray(strict: true),
+            $responseDecode->toArray(),
         );
         $this->assertSame(
             $httpResponse,
@@ -171,12 +176,12 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $response->toArray(strict: true),
+            $response->toArray(),
         );
 
         $this->assertSame(
             [],
-            $response->toArray(),
+            $response->jsonSerialize(),
         );
     }
 
@@ -197,12 +202,12 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $response->toArray(strict: true),
+            $response->toArray(),
         );
 
         $this->assertSame(
             [],
-            $response->toArray(),
+            $response->jsonSerialize(),
         );
     }
 
@@ -224,17 +229,12 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $response->toArray(strict: true),
-        );
-
-        $this->assertSame(
-            ['test' => 'jsonDecode'],
             $response->toArray(),
         );
 
         $this->assertSame(
             ['test' => 'jsonDecode'],
-            $response->toArray(strict: false),
+            $response->jsonSerialize(),
         );
     }
 
@@ -288,7 +288,7 @@ final class ResponseTest extends TestCase {
 
         $this->assertSame(
             [],
-            $responseDecode->toArray(),
+            $responseDecode->jsonSerialize(),
         );
         $this->assertSame(
             [
@@ -301,7 +301,7 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $responseDecode->toArray(strict: true),
+            $responseDecode->toArray(),
         );
         $this->assertSame(
             'null',
@@ -339,7 +339,7 @@ final class ResponseTest extends TestCase {
 
         $this->assertSame(
             [],
-            $responseDecode->toArray(),
+            $responseDecode->jsonSerialize(),
         );
         $this->assertSame(
             [
@@ -352,7 +352,7 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $responseDecode->toArray(strict: true),
+            $responseDecode->toArray(),
         );
         $this->assertSame(
             'true',
@@ -390,7 +390,7 @@ final class ResponseTest extends TestCase {
 
         $this->assertSame(
             ['test' => true],
-            $responseDecode->toArray(),
+            $responseDecode->jsonSerialize(),
         );
         $this->assertSame(
             [
@@ -403,7 +403,7 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => null,
             ],
-            $responseDecode->toArray(strict: true),
+            $responseDecode->toArray(),
         );
         $this->assertSame(
             '{"test": true}',
@@ -453,7 +453,7 @@ final class ResponseTest extends TestCase {
 
         $this->assertSame(
             [],
-            $responseDecode->toArray(),
+            $responseDecode->jsonSerialize(),
         );
         $this->assertSame(
             [
@@ -468,7 +468,7 @@ final class ResponseTest extends TestCase {
                 'metadata' => null,
                 'messages' => $messages,
             ],
-            $responseDecode->toArray(strict: true),
+            $responseDecode->toArray(),
         );
         $this->assertSame(
             'invalid',
@@ -506,7 +506,7 @@ final class ResponseTest extends TestCase {
 
         $this->assertSame(
             [],
-            $responseDecode->toArray(),
+            $responseDecode->jsonSerialize(),
         );
         $this->assertSame(
             '{"success": true, "challenge_ts": 0}',

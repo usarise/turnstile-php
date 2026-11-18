@@ -114,11 +114,11 @@ final class Turnstile implements TurnstileInterface {
                 ],
                 ...[
                     ...\array_slice(
-                        array: $response->toArray(strict: true),
+                        array: $response->toArray(),
                         offset: 2,
                     ),
                     'httpResponse' => $response->httpResponse,
-                    'jsonDecode' => $response->toArray(),
+                    'jsonDecode' => $response->jsonSerialize(),
                     'httpBody' => (string) $response,
                 ],
             );

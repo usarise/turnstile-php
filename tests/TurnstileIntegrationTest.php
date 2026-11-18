@@ -132,7 +132,7 @@ final class TurnstileIntegrationTest extends TestCase {
                 ],
                 'messages' => [],
             ],
-            $response->toArray(strict: true),
+            $response->toArray(),
         );
         $this->assertSame(
             [
@@ -143,7 +143,7 @@ final class TurnstileIntegrationTest extends TestCase {
                     'result_with_testing_key' => true,
                 ],
             ],
-            $response->toArray(strict: false),
+            $response->jsonSerialize(),
         );
         $this->assertSame(
             '{"error-codes":["invalid-input-response"],"success":false,"messages":[],"metadata":{"result_with_testing_key":true}}',
