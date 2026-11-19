@@ -43,8 +43,8 @@ final class Turnstile implements TurnstileInterface {
 
         if ($errorInputResponse) {
             return new Response(
-                false,
-                [$errorInputResponse],
+                success: false,
+                errorCodes: [$errorInputResponse],
             );
         }
 
@@ -106,21 +106,20 @@ final class Turnstile implements TurnstileInterface {
         }
 
         if ($errorCodes !== []) {
+            $properties = $response->toArray();
+
+            $properties['success'] = false;
+            $properties['errorCodes'] = [
+                ...$response->errorCodes,
+                ...$errorCodes,
+            ];
+
+            $properties['httpResponse'] = $response->httpResponse;
+            $properties['jsonDecoded'] = $response->jsonSerialize();
+            $properties['httpBody'] = (string) $response;
+
             return new Response(
-                false,
-                [
-                    ...$response->errorCodes,
-                    ...$errorCodes,
-                ],
-                ...[
-                    ...\array_slice(
-                        array: $response->toArray(),
-                        offset: 2,
-                    ),
-                    'httpResponse' => $response->httpResponse,
-                    'jsonDecode' => $response->jsonSerialize(),
-                    'httpBody' => (string) $response,
-                ],
+                ...$properties,
             );
         }
 

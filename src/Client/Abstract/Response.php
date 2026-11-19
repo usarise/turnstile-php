@@ -11,11 +11,11 @@ use Psr\Http\Message\ResponseInterface;
  */
 abstract class Response implements \JsonSerializable, \Stringable {
     /**
-     * @param array<string, mixed> $jsonDecode
+     * @param array<string, mixed> $jsonDecoded
      */
     public function __construct(
         public readonly ?ResponseInterface $httpResponse = null,
-        protected readonly array $jsonDecode = [],
+        protected readonly array $jsonDecoded = [],
         protected readonly string $httpBody = '',
     ) {}
 
@@ -25,17 +25,22 @@ abstract class Response implements \JsonSerializable, \Stringable {
      * @return array<string, mixed>
      */
     final public function toArray(): array {
-        return \array_slice(
-            array: get_object_vars($this),
-            offset: 3,
+        $properties = get_object_vars($this);
+
+        unset(
+            $properties['httpResponse'],
+            $properties['jsonDecoded'],
+            $properties['httpBody'],
         );
+
+        return $properties;
     }
 
     /**
      * @return array<string, mixed>
      */
     final public function jsonSerialize(): array {
-        return $this->jsonDecode;
+        return $this->jsonDecoded;
     }
 
     final public function __toString(): string {

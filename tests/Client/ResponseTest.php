@@ -211,11 +211,11 @@ final class ResponseTest extends TestCase {
         );
     }
 
-    public function testToArrayJsonDecode(): void {
+    public function testToArrayJsonDecoded(): void {
         $response = new Response(
             success: true,
             errorCodes: [],
-            jsonDecode: ['test' => 'jsonDecode'],
+            jsonDecoded: ['test' => 'jsonDecoded'],
         );
 
         $this->assertSame(
@@ -233,7 +233,7 @@ final class ResponseTest extends TestCase {
         );
 
         $this->assertSame(
-            ['test' => 'jsonDecode'],
+            ['test' => 'jsonDecoded'],
             $response->jsonSerialize(),
         );
     }
