@@ -24,13 +24,13 @@
         "psr/http-factory-implementation": "^1.0"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "^2.54.0",
-        "friendsofphp/php-cs-fixer": "^3.95.27",
+        "ergebnis/composer-normalize": "^2.57.0",
+        "friendsofphp/php-cs-fixer": "^3.95.32",
         "nyholm/psr7": "^1.8.2",
-        "phpstan/phpstan": "^2.3.1",
-        "phpunit/phpunit": "^10.5.66",
-        "rector/rector": "^2.7.0",
-        "symfony/http-client": "^6.4.47"
+        "phpstan/phpstan": "^2.3.6",
+        "phpunit/phpunit": "^10.5.67",
+        "rector/rector": "^2.8.5",
+        "symfony/http-client": "^6.4.50"
     },
     "autoload": {
         "psr-4": {
