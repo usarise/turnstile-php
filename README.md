@@ -25,7 +25,6 @@ Inspired on [recaptcha](https://github.com/google/recaptcha)
    - [idempotency key](#usage-idempotency-key)
    - [verify](#usage-verify)
    - [response](#usage-response)
-   - [error codes to description](#usage-error-codes-to-description)
 
 ## Installation
 ```
