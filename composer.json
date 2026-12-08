@@ -25,13 +25,13 @@
         "symfony/polyfill-php82": "^1.43"
     },
     "require-dev": {
-        "ergebnis/composer-normalize": "^2.57.0",
-        "friendsofphp/php-cs-fixer": "^3.95.32",
-        "nyholm/psr7": "^1.8.2",
-        "phpstan/phpstan": "^2.3.6",
+        "ergebnis/composer-normalize": "^2.59.0",
+        "friendsofphp/php-cs-fixer": "^3.95.33",
+        "nyholm/psr7": "^1.8.3",
+        "phpstan/phpstan": "^2.4.0",
         "phpunit/phpunit": "^10.5.67",
-        "rector/rector": "^2.8.5",
-        "symfony/http-client": "^6.4.50"
+        "rector/rector": "^2.9.4",
+        "symfony/http-client": "^6.4.51"
     },
     "autoload": {
         "psr-4": {
