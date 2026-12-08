@@ -11,9 +11,11 @@ use Turnstile\Client\Abstract\RequestParameters as AbstractRequestParameters;
  */
 final class RequestParameters extends AbstractRequestParameters {
     public function __construct(
+        #[\SensitiveParameter]
         public readonly string $secret,
         public readonly string $response,
         public readonly ?string $remoteip = null,
+        #[\SensitiveParameter]
         public readonly ?string $idempotency_key = null,
     ) {}
 }

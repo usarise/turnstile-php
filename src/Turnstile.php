@@ -17,7 +17,9 @@ final class Turnstile implements TurnstileInterface {
 
     public function __construct(
         Client|PsrHttpClientInterface $client,
+        #[\SensitiveParameter]
         private readonly string $secretKey,
+        #[\SensitiveParameter]
         private readonly ?string $idempotencyKey = null,
     ) {
         $this->client = ($client instanceof PsrHttpClientInterface) ? new Client($client) : $client;

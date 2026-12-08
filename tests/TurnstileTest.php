@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TurnstileTests;
 
 use Nyholm\Psr7\Factory\Psr17Factory;
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\ResponseInterface;
@@ -49,6 +50,65 @@ final class TurnstileTest extends TestCase {
             ),
             '',
         );
+    }
+
+    #[RequiresPhp('>= 8.2')]
+    public function testSecretIsMaskedInStackTrace(): void {
+        $exceptionIgnoreArgs = ini_set(
+            'zend.exception_ignore_args',
+            '0',
+        );
+
+        $secretKey = 'secretKey';
+        $idempotencyKey = 'idempotencyKey';
+
+        try {
+            new Turnstile(
+                client: $this->createStub(
+                    ClientInterface::class,
+                ),
+                secretKey: $secretKey,
+                idempotencyKey: $idempotencyKey,
+            );
+        } catch (InvalidArgumentException $invalidArgumentException) {
+            $args = $invalidArgumentException->getTrace()[1]['args'] ?? null;
+
+            $firstArg = $args[1] ?? null;
+            $secondArg = $args[2] ?? null;
+
+            $this->assertInstanceOf(
+                \SensitiveParameterValue::class,
+                $firstArg,
+            );
+            $this->assertStringNotContainsString(
+                $secretKey,
+                $invalidArgumentException->getTraceAsString(),
+            );
+            $this->assertSame(
+                $secretKey,
+                $firstArg->getValue(),
+            );
+
+            $this->assertInstanceOf(
+                \SensitiveParameterValue::class,
+                $secondArg,
+            );
+            $this->assertStringNotContainsString(
+                $idempotencyKey,
+                $invalidArgumentException->getTraceAsString(),
+            );
+            $this->assertSame(
+                $idempotencyKey,
+                $secondArg->getValue(),
+            );
+        } finally {
+            if ($exceptionIgnoreArgs !== false) {
+                ini_set(
+                    'zend.exception_ignore_args',
+                    $exceptionIgnoreArgs,
+                );
+            }
+        }
     }
 
     public function testBaseConstruct(): void {

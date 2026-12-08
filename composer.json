@@ -21,7 +21,8 @@
         "psr/http-client": "^1.0",
         "psr/http-client-implementation": "^1.0",
         "psr/http-factory": "^1.0",
-        "psr/http-factory-implementation": "^1.0"
+        "psr/http-factory-implementation": "^1.0",
+        "symfony/polyfill-php82": "^1.43"
     },
     "require-dev": {
         "ergebnis/composer-normalize": "^2.57.0",
