@@ -115,8 +115,8 @@ final class Turnstile implements TurnstileInterface {
             ];
 
             $properties['httpResponse'] = $response->httpResponse;
-            $properties['jsonDecoded'] = $response->jsonSerialize();
-            $properties['httpBody'] = (string) $response;
+            $properties['jsonDecoded'] = $response->jsonDecoded;
+            $properties['httpBody'] = $response->httpBody;
 
             return new Response(
                 ...$properties,

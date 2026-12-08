@@ -105,10 +105,16 @@ final class TurnstileTest extends TestCase {
             json_encode($response, JSON_PRETTY_PRINT),
         );
         $this->assertSame(
-            [
-                'success' => true,
-            ],
+            ['success' => true],
             $response->jsonSerialize(),
+        );
+        $this->assertSame(
+            ['success' => true],
+            $response->jsonDecoded,
+        );
+        $this->assertSame(
+            '{"success":true}',
+            $response->httpBody,
         );
         $this->assertSame(
             '{"success":true}',
@@ -148,7 +154,7 @@ final class TurnstileTest extends TestCase {
             [
                 'success' => true,
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '{"success": true}',
@@ -178,7 +184,7 @@ final class TurnstileTest extends TestCase {
             [
                 'success' => true,
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '{"success": true}',
@@ -219,7 +225,7 @@ final class TurnstileTest extends TestCase {
                 'success' => true,
                 'metadata' => ['ephemeral_id' => 'x:9f78e0ed210960d7693b167e'],
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '{"success": true, "metadata": {"ephemeral_id": "x:9f78e0ed210960d7693b167e"}}',
@@ -289,7 +295,7 @@ final class TurnstileTest extends TestCase {
                 'success' => false,
                 'messages' => [],
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '{"error-codes":["test-error"], "success": false, "messages": []}',
@@ -332,7 +338,7 @@ final class TurnstileTest extends TestCase {
         );
         $this->assertSame(
             [],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '',
@@ -378,7 +384,7 @@ final class TurnstileTest extends TestCase {
                 'success' => false,
                 'messages' => ['Test error.'],
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '{"error-codes":["test-error"], "success": false, "messages": ["Test error."]}',
@@ -651,7 +657,7 @@ final class TurnstileTest extends TestCase {
                 'action' => 'login',
                 'cdata' => 'sessionid-123456789',
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             $httpResponse,
@@ -739,7 +745,7 @@ final class TurnstileTest extends TestCase {
                 'action' => 'login',
                 'cdata' => 'sessionid-123456789',
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             $httpResponse,

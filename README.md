@@ -125,12 +125,16 @@ var_dump($response->toArray());
 #### Response to array
 Decoded json data
 ```php
-var_dump($response->jsonSerialize());
+var_dump($response->jsonDecoded);
 ```
 #### Response to string
 String with raw json data
 ```php
 var_dump((string) $response);
+```
+or
+```php
+var_dump($response->httpBody);
 ```
 #### Response to json formatted string
 String with formatted json data
@@ -559,12 +563,16 @@ $response->toArray()
 #### To array
 Decoded json data
 ```php
-$response->jsonSerialize()
+$response->jsonDecoded
 ```
 #### To string
 String with raw json data
 ```php
 (string) $response
+```
+or
+```php
+$response->httpBody;
 ```
 #### To json formatted string
 String with formatted json data

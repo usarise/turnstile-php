@@ -28,8 +28,8 @@ final class Response extends AbstractResponse {
         public readonly ?array $metadata = null,
         public readonly ?array $messages = null,
         public readonly ?ResponseInterface $httpResponse = null,
-        protected readonly array $jsonDecoded = [],
-        protected readonly string $httpBody = '',
+        public readonly array $jsonDecoded = [],
+        public readonly string $httpBody = '',
     ) {}
 
     public static function decode(ResponseInterface $httpResponse): static {

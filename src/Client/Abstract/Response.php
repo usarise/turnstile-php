@@ -15,8 +15,8 @@ abstract class Response implements \JsonSerializable, \Stringable {
      */
     public function __construct(
         public readonly ?ResponseInterface $httpResponse = null,
-        protected readonly array $jsonDecoded = [],
-        protected readonly string $httpBody = '',
+        public readonly array $jsonDecoded = [],
+        public readonly string $httpBody = '',
     ) {}
 
     abstract public static function decode(ResponseInterface $httpResponse): static;

@@ -143,7 +143,7 @@ final class TurnstileIntegrationTest extends TestCase {
                     'result_with_testing_key' => true,
                 ],
             ],
-            $response->jsonSerialize(),
+            $response->jsonDecoded,
         );
         $this->assertSame(
             '{"error-codes":["invalid-input-response"],"success":false,"messages":[],"metadata":{"result_with_testing_key":true}}',
