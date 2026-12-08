@@ -29,6 +29,7 @@ final class Turnstile implements TurnstileInterface {
         }
     }
 
+    #[\NoDiscard]
     public function verify(
         string $token,
         ?string $remoteIp = null,
