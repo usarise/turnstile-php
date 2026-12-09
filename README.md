@@ -131,10 +131,6 @@ String with raw json data
 ```php
 var_dump((string) $response);
 ```
-or
-```php
-var_dump($response->httpBody);
-```
 #### Response to json formatted string
 String with formatted json data
 ```php
