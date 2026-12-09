@@ -11,7 +11,8 @@ Inspired on [recaptcha](https://github.com/google/recaptcha)
 ## Table of contents
 1. [Installation](#installation)
 2. [Getting started](#getting-started)
-3. Usage
+3. [For China](#for-china)
+4. Usage
    - [Turnstile](#usage-turnstile)
    - [Client](#usage-client)
      - [Examples http clients](#examples-http-clients)
@@ -135,6 +136,25 @@ var_dump((string) $response);
 String with formatted json data
 ```php
 echo json_encode($response, JSON_PRETTY_PRINT);
+```
+
+## For China
+For China domain widgets, you must use `Turnstile::SITE_VERIFY_URL_CHINA` from a backend with a source IP address in Mainland China.
+Token validation from outside Mainland China is not supported and may fail.
+### Example Construct
+```php
+use Symfony\Component\HttpClient\Psr18Client;
+use Turnstile\Client\Client;
+use Turnstile\Turnstile;
+
+$turnstile = new Turnstile(
+    client: new Client(
+        httpClient: new Psr18Client(),
+        siteVerifyUrl: Turnstile::SITE_VERIFY_URL_CHINA,
+    ),
+    secretKey: 'secret key',
+    idempotencyKey: 'idempotency key',
+);
 ```
 
 ## Usage `Turnstile`

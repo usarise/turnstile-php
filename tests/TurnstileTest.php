@@ -28,6 +28,11 @@ final class TurnstileTest extends TestCase {
         );
 
         $this->assertSame(
+            'https://challenges.cloudflare-cn.com/turnstile/v0/siteverify',
+            TurnstileInterface::SITE_VERIFY_URL_CHINA,
+        );
+
+        $this->assertSame(
             'cf-turnstile-response',
             TurnstileInterface::RESPONSE_KEY,
         );

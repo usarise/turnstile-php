@@ -19,6 +19,11 @@ interface TurnstileInterface {
     /**
      * @var string
      */
+    public const SITE_VERIFY_URL_CHINA = 'https://challenges.cloudflare-cn.com/turnstile/v0/siteverify';
+
+    /**
+     * @var string
+     */
     public const RESPONSE_KEY = 'cf-turnstile-response';
 
     /**
