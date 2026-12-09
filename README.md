@@ -548,6 +548,12 @@ $response->metadata
 ```php
 $response->messages
 ```
+#### Has ErrorCode
+```php
+use Turnstile\Error\Codes as Code;
+
+var_dump($response->hasErrorCode(Code::CDATA_MISMATCH));
+```
 #### Http Response
 Any implementation `Psr\Http\Message\ResponseInterface`
 ```php

@@ -107,4 +107,12 @@ final class Response extends AbstractResponse {
             );
         }
     }
+
+    public function hasErrorCode(string $errorCode): bool {
+        return \in_array(
+            $errorCode,
+            $this->errorCodes,
+            true,
+        );
+    }
 }

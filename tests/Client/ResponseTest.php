@@ -219,6 +219,24 @@ final class ResponseTest extends TestCase {
         );
     }
 
+    public function testHasErrorCode(): void {
+        $response = new Response(
+            success: false,
+            errorCodes: ['test-error'],
+        );
+
+        $this->assertTrue(
+            $response->hasErrorCode('test-error'),
+        );
+        $this->assertFalse(
+            $response->hasErrorCode('test'),
+        );
+
+        $this->assertFalse(
+            (new Response(true, []))->hasErrorCode('test-error'),
+        );
+    }
+
     public function testToArrayJsonDecoded(): void {
         $response = new Response(
             success: true,
