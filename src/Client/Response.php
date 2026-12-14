@@ -15,7 +15,7 @@ final class Response extends AbstractResponse {
     /**
      * @param array<int, string> $errorCodes
      * @param array<string, mixed>|null $metadata
-     * @param array<int, string> $messages
+     * @param array<int, string>|null $messages
      * @param array<string, mixed> $jsonDecoded
      */
     public function __construct(
@@ -60,6 +60,18 @@ final class Response extends AbstractResponse {
                 );
             }
 
+            /**
+             * @var array{
+             *     success?: bool,
+             *     error-codes?: array<int, string>,
+             *     challenge_ts?: string|null,
+             *     hostname?: string|null,
+             *     action?: string|null,
+             *     cdata?: string|null,
+             *     metadata?: array<string, mixed>|null,
+             *     messages?: array<int, string>|null,
+             * } $jsonDecoded
+             */
             $success = $jsonDecoded['success'] ?? false;
             $errorCodes = $jsonDecoded['error-codes'] ?? [];
 
@@ -67,27 +79,18 @@ final class Response extends AbstractResponse {
                 $errorCodes[] = ErrorCode::UNKNOWN_ERROR;
             }
 
-            $challengeTs = $jsonDecoded['challenge_ts'] ?? null;
-            $hostname = $jsonDecoded['hostname'] ?? null;
-
-            $action = $jsonDecoded['action'] ?? null;
-            $cdata = $jsonDecoded['cdata'] ?? null;
-
-            $metadata = $jsonDecoded['metadata'] ?? null;
-            $messages = $jsonDecoded['messages'] ?? null;
-
             return new self(
-                $success,
-                $errorCodes,
-                $challengeTs,
-                $hostname,
-                $action,
-                $cdata,
-                $metadata,
-                $messages,
-                $httpResponse,
-                $jsonDecoded,
-                $httpBody,
+                success: $success,
+                errorCodes: $errorCodes,
+                challengeTs: $jsonDecoded['challenge_ts'] ?? null,
+                hostname: $jsonDecoded['hostname'] ?? null,
+                action: $jsonDecoded['action'] ?? null,
+                cdata: $jsonDecoded['cdata'] ?? null,
+                metadata: $jsonDecoded['metadata'] ?? null,
+                messages: $jsonDecoded['messages'] ?? null,
+                httpResponse: $httpResponse,
+                jsonDecoded: $jsonDecoded,
+                httpBody: $httpBody,
             );
         } catch (\JsonException $jsonException) {
             return new self(
@@ -100,7 +103,7 @@ final class Response extends AbstractResponse {
         } catch (\Throwable $throwable) {
             return new self(
                 success: false,
-                errorCodes: [ErrorCode::UNKNOWN_ERROR],
+                errorCodes: [ErrorCode::UNEXPECTED_RESPONSE],
                 messages: [$throwable->getMessage()],
                 httpResponse: $httpResponse,
                 httpBody: $httpBody,
@@ -113,6 +116,28 @@ final class Response extends AbstractResponse {
             $errorCode,
             $this->errorCodes,
             true,
+        );
+    }
+
+    /**
+     * @param array<int, string> $errorCodes
+     */
+    public function withErrors(array $errorCodes): self {
+        return new self(
+            success: false,
+            errorCodes: [
+                ...$this->errorCodes,
+                ...$errorCodes,
+            ],
+            challengeTs: $this->challengeTs,
+            hostname: $this->hostname,
+            action: $this->action,
+            cdata: $this->cdata,
+            metadata: $this->metadata,
+            messages: $this->messages,
+            httpResponse: $this->httpResponse,
+            jsonDecoded: $this->jsonDecoded,
+            httpBody: $this->httpBody,
         );
     }
 }

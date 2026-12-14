@@ -25,15 +25,15 @@ abstract class Response implements \JsonSerializable, \Stringable {
      * @return array<string, mixed>
      */
     final public function toArray(): array {
-        $properties = get_object_vars($this);
+        $result = [];
 
-        unset(
-            $properties['httpResponse'],
-            $properties['jsonDecoded'],
-            $properties['httpBody'],
-        );
+        foreach (get_object_vars($this) as $key => $value) {
+            if (!\in_array($key, ['httpResponse', 'jsonDecoded', 'httpBody'], true)) {
+                $result[(string) $key] = $value;
+            }
+        }
 
-        return $properties;
+        return $result;
     }
 
     /**

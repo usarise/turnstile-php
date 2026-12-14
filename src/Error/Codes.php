@@ -76,5 +76,10 @@ final class Codes {
     /**
      * @var string
      */
+    public const UNEXPECTED_RESPONSE = 'unexpected-response';
+
+    /**
+     * @var string
+     */
     public const UNKNOWN_ERROR = 'unknown-error';
 }

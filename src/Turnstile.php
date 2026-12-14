@@ -109,21 +109,7 @@ final class Turnstile implements TurnstileInterface {
         }
 
         if ($errorCodes !== []) {
-            $properties = $response->toArray();
-
-            $properties['success'] = false;
-            $properties['errorCodes'] = [
-                ...$response->errorCodes,
-                ...$errorCodes,
-            ];
-
-            $properties['httpResponse'] = $response->httpResponse;
-            $properties['jsonDecoded'] = $response->jsonDecoded;
-            $properties['httpBody'] = $response->httpBody;
-
-            return new Response(
-                ...$properties,
-            );
+            return $response->withErrors($errorCodes);
         }
 
         return $response;

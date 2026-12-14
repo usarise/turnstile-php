@@ -237,6 +237,56 @@ final class ResponseTest extends TestCase {
         );
     }
 
+    public function testWithErrorsSuccessTrue(): void {
+        $response = new Response(
+            success: true,
+            errorCodes: [],
+        );
+
+        $this->assertTrue(
+            $response->success,
+        );
+        $this->assertSame(
+            [],
+            $response->errorCodes,
+        );
+
+        $response = $response->withErrors(['test-error']);
+
+        $this->assertFalse(
+            $response->success,
+        );
+        $this->assertSame(
+            ['test-error'],
+            $response->errorCodes,
+        );
+    }
+
+    public function testWithErrorsSuccessFalse(): void {
+        $response = new Response(
+            success: false,
+            errorCodes: ['test-error'],
+        );
+
+        $this->assertFalse(
+            $response->success,
+        );
+        $this->assertSame(
+            ['test-error'],
+            $response->errorCodes,
+        );
+
+        $response = $response->withErrors(['with-errors']);
+
+        $this->assertFalse(
+            $response->success,
+        );
+        $this->assertSame(
+            ['test-error', 'with-errors'],
+            $response->errorCodes,
+        );
+    }
+
     public function testToArrayJsonDecoded(): void {
         $response = new Response(
             success: true,
@@ -513,8 +563,15 @@ final class ResponseTest extends TestCase {
 
         $this->assertFalse($responseDecode->success);
         $this->assertSame(
-            ['unknown-error'],
+            ['unexpected-response'],
             $responseDecode->errorCodes,
+        );
+
+        $this->assertNotEmpty($responseDecode->messages);
+        $this->assertStringStartsWith(
+            Response::class
+            . '::__construct(): Argument #3 ($challengeTs) must be of type ?string, int given',
+            $responseDecode->messages[0],
         );
 
         $this->assertInstanceOf(

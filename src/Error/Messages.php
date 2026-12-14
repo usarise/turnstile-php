@@ -25,6 +25,7 @@ final class Messages {
         Codes::CDATA_MISMATCH => 'cData mismatch',
         Codes::CONNECTION_FAILED => 'Not connect to service',
         Codes::INVALID_JSON => 'Invalid JSON received',
+        Codes::UNEXPECTED_RESPONSE => 'Unexpected response received',
         Codes::UNKNOWN_ERROR => 'Not a success, but no error codes received',
     ];
 
@@ -45,6 +46,7 @@ final class Messages {
         Codes::CDATA_MISMATCH => 'Check data-cdata attribute',
         Codes::CONNECTION_FAILED => 'Check network or Cloudflare Turnstile endpoint availability',
         Codes::INVALID_JSON => 'Check network or Cloudflare Turnstile endpoint',
+        Codes::UNEXPECTED_RESPONSE => 'Check your class Response or Check Cloudflare Turnstile endpoint',
         Codes::UNKNOWN_ERROR => 'Check Cloudflare Turnstile endpoint',
     ];
 }
