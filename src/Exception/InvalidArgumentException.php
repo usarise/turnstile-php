@@ -7,4 +7,4 @@ namespace Turnstile\Exception;
 /**
  * @api
  */
-final class InvalidArgumentException extends \InvalidArgumentException {}
+final class InvalidArgumentException extends \InvalidArgumentException implements TurnstileExceptionInterface {}
