@@ -319,6 +319,10 @@ final class ResponseTest extends TestCase {
 
         $this->assertSame(
             '',
+            $response->httpBody,
+        );
+        $this->assertSame(
+            '',
             (string) $response,
         );
 
@@ -328,6 +332,10 @@ final class ResponseTest extends TestCase {
             httpBody: 'httpResponse',
         );
 
+        $this->assertSame(
+            'httpResponse',
+            $response->httpBody,
+        );
         $this->assertSame(
             'httpResponse',
             (string) $response,
