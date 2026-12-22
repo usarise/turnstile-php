@@ -122,7 +122,7 @@ final class Response extends AbstractResponse {
     /**
      * @param array<int, string> $errorCodes
      */
-    public function withErrors(array $errorCodes): self {
+    public function withErrorCodes(array $errorCodes): self {
         return new self(
             success: false,
             errorCodes: [

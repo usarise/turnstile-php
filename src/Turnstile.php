@@ -109,7 +109,7 @@ final class Turnstile implements TurnstileInterface {
         }
 
         if ($errorCodes !== []) {
-            return $response->withErrors($errorCodes);
+            return $response->withErrorCodes($errorCodes);
         }
 
         return $response;

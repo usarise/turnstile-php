@@ -237,7 +237,7 @@ final class ResponseTest extends TestCase {
         );
     }
 
-    public function testWithErrorsSuccessTrue(): void {
+    public function testWithErrorCodesSuccessTrue(): void {
         $response = new Response(
             success: true,
             errorCodes: [],
@@ -251,7 +251,7 @@ final class ResponseTest extends TestCase {
             $response->errorCodes,
         );
 
-        $response = $response->withErrors(['test-error']);
+        $response = $response->withErrorCodes(['test-error']);
 
         $this->assertFalse(
             $response->success,
@@ -262,7 +262,7 @@ final class ResponseTest extends TestCase {
         );
     }
 
-    public function testWithErrorsSuccessFalse(): void {
+    public function testWithErrorCodesSuccessFalse(): void {
         $response = new Response(
             success: false,
             errorCodes: ['test-error'],
@@ -276,7 +276,7 @@ final class ResponseTest extends TestCase {
             $response->errorCodes,
         );
 
-        $response = $response->withErrors(['with-errors']);
+        $response = $response->withErrorCodes(['with-errors']);
 
         $this->assertFalse(
             $response->success,
