@@ -8,7 +8,7 @@ use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\{RequestFactoryInterface, ResponseInterface, StreamFactoryInterface};
-use Turnstile\Client\{Client, RequestParameters};
+use Turnstile\Client\{Client, ContentType, RequestParameters};
 use Turnstile\Exception\InvalidArgumentException;
 use Turnstile\TurnstileInterface;
 use TurnstileTests\Client\Psr18\HttpFactoryInterface;
@@ -31,6 +31,7 @@ final class ClientTest extends TestCase {
             $requestFactory,
             $streamFactory,
             self::SITE_VERIFY_URL,
+            ContentType::FormUrlencoded,
         );
 
         $this->assertSame(
@@ -51,6 +52,16 @@ final class ClientTest extends TestCase {
         $this->assertSame(
             self::SITE_VERIFY_URL,
             $client->siteVerifyUrl,
+        );
+
+        $this->assertSame(
+            ContentType::FormUrlencoded,
+            $client->contentType,
+        );
+
+        $this->assertSame(
+            'application/x-www-form-urlencoded',
+            $client->contentType->value,
         );
 
         $psr17Factory = new Psr17Factory();
@@ -79,6 +90,16 @@ final class ClientTest extends TestCase {
             $client->siteVerifyUrl,
         );
 
+        $this->assertSame(
+            ContentType::FormUrlencoded,
+            $client->contentType,
+        );
+
+        $this->assertSame(
+            'application/x-www-form-urlencoded',
+            $client->contentType->value,
+        );
+
         $client = new Client(
             $httpFactory,
         );
@@ -101,6 +122,52 @@ final class ClientTest extends TestCase {
         $this->assertSame(
             TurnstileInterface::SITE_VERIFY_URL,
             $client->siteVerifyUrl,
+        );
+
+        $this->assertSame(
+            ContentType::FormUrlencoded,
+            $client->contentType,
+        );
+
+        $this->assertSame(
+            'application/x-www-form-urlencoded',
+            $client->contentType->value,
+        );
+
+        $client = new Client(
+            httpClient: $httpFactory,
+            siteVerifyUrl: TurnstileInterface::SITE_VERIFY_URL_CHINA,
+            contentType: ContentType::Json,
+        );
+
+        $this->assertSame(
+            $httpFactory,
+            $client->httpClient,
+        );
+
+        $this->assertSame(
+            $httpFactory,
+            $client->requestFactory,
+        );
+
+        $this->assertSame(
+            $httpFactory,
+            $client->streamFactory,
+        );
+
+        $this->assertSame(
+            TurnstileInterface::SITE_VERIFY_URL_CHINA,
+            $client->siteVerifyUrl,
+        );
+
+        $this->assertSame(
+            ContentType::Json,
+            $client->contentType,
+        );
+
+        $this->assertSame(
+            'application/json',
+            $client->contentType->value,
         );
     }
 
@@ -142,7 +209,10 @@ final class ClientTest extends TestCase {
             'remoteip',
         );
 
-        $createRequest = $this->getMockHttpClient()->createRequest($requestParams);
+        $createRequest = $this->getMockHttpClient(
+            TurnstileInterface::SITE_VERIFY_URL,
+            ContentType::FormUrlencoded,
+        )->createRequest($requestParams);
 
         $this->assertSame(
             'POST',
@@ -164,6 +234,42 @@ final class ClientTest extends TestCase {
 
         $this->assertSame(
             (string) $requestParams,
+            (string) $createRequest->getBody(),
+        );
+    }
+
+    public function testCreateRequestJsonAndChina(): void {
+        $requestParams = new RequestParameters(
+            'secret',
+            'response',
+            'remoteip',
+        );
+
+        $createRequest = $this->getMockHttpClient(
+            TurnstileInterface::SITE_VERIFY_URL_CHINA,
+            ContentType::Json,
+        )->createRequest($requestParams);
+
+        $this->assertSame(
+            'POST',
+            $createRequest->getMethod(),
+        );
+
+        $this->assertSame(
+            TurnstileInterface::SITE_VERIFY_URL_CHINA,
+            (string) $createRequest->getUri(),
+        );
+
+        $this->assertSame(
+            [
+                'Host' => ['challenges.cloudflare-cn.com'],
+                'Content-Type' => ['application/json'],
+            ],
+            $createRequest->getHeaders(),
+        );
+
+        $this->assertSame(
+            json_encode($requestParams),
             (string) $createRequest->getBody(),
         );
     }
@@ -194,7 +300,7 @@ final class ClientTest extends TestCase {
         );
     }
 
-    private function getMockHttpClient(): Client {
+    private function getMockHttpClient(string $siteVerifyUrl, ContentType $contentType): Client {
         $stub = $this->createStub(ClientInterface::class);
         $psr17Factory = new Psr17Factory();
 
@@ -207,6 +313,8 @@ final class ClientTest extends TestCase {
             $stub,
             $psr17Factory,
             $psr17Factory,
+            $siteVerifyUrl,
+            $contentType,
         );
     }
 

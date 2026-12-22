@@ -183,7 +183,7 @@ $turnstile = new Turnstile(
 ## Usage `Client`
 ### Construct
 ```php
-use Turnstile\Client\Client;
+use Turnstile\Client\{Client, ContentType};
 use Turnstile\TurnstileInterface;
 
 $client = new Client(
@@ -191,6 +191,7 @@ $client = new Client(
     requestFactory: ..., // implementation Psr\Http\Message\RequestFactoryInterface (default: requestFactory = client)
     streamFactory: ..., // implementation Psr\Http\Message\StreamFactoryInterface (default: streamFactory = requestFactory)
     siteVerifyUrl: TurnstileInterface::SITE_VERIFY_URL, // https://challenges.cloudflare.com/turnstile/v0/siteverify (default)
+    contentType: ContentType::FormUrlencoded, // content type for http request parameters: ContentType::FormUrlencoded (default) or ContentType::Json
 );
 ```
 

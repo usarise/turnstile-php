@@ -23,6 +23,7 @@ final class Client {
         ?RequestFactoryInterface $requestFactory = null,
         ?StreamFactoryInterface $streamFactory = null,
         public readonly string $siteVerifyUrl = TurnstileInterface::SITE_VERIFY_URL,
+        public readonly ContentType $contentType = ContentType::FormUrlencoded,
     ) {
         $requestFactory ??= $httpClient;
         $streamFactory ??= $requestFactory;
@@ -46,13 +47,16 @@ final class Client {
     }
 
     public function createRequest(AbstractRequestParameters $requestParameters): RequestInterface {
+        $body = match ($this->contentType) {
+            ContentType::FormUrlencoded => (string) $requestParameters,
+            ContentType::Json => json_encode($requestParameters, JSON_THROW_ON_ERROR),
+        };
+
         return $this->requestFactory
             ->createRequest('POST', $this->siteVerifyUrl)
-            ->withHeader('Content-Type', 'application/x-www-form-urlencoded')
+            ->withHeader('Content-Type', $this->contentType->value)
             ->withBody(
-                $this->streamFactory->createStream(
-                    (string) $requestParameters,
-                ),
+                $this->streamFactory->createStream($body),
             )
         ;
     }

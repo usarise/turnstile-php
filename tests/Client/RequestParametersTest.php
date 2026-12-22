@@ -22,6 +22,17 @@ final class RequestParametersTest extends TestCase {
             ],
             $requestParams->toArray(),
         );
+        $this->assertSame(
+            '{"secret":"secret","response":"response"}',
+            json_encode($requestParams),
+        );
+        $this->assertSame(
+            [
+                'secret' => 'secret',
+                'response' => 'response',
+            ],
+            $requestParams->jsonSerialize(),
+        );
     }
 
     public function testToArrayFull(): void {
@@ -40,6 +51,19 @@ final class RequestParametersTest extends TestCase {
                 'idempotency_key' => 'idempotencyKey',
             ],
             $requestParams->toArray(),
+        );
+        $this->assertSame(
+            '{"secret":"secret","response":"response","remoteip":"remoteip","idempotency_key":"idempotencyKey"}',
+            json_encode($requestParams),
+        );
+        $this->assertSame(
+            [
+                'secret' => 'secret',
+                'response' => 'response',
+                'remoteip' => 'remoteip',
+                'idempotency_key' => 'idempotencyKey',
+            ],
+            $requestParams->jsonSerialize(),
         );
     }
 

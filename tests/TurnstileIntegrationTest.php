@@ -6,12 +6,35 @@ namespace TurnstileTests;
 
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\HttpClient\Psr18Client;
+use Turnstile\Client\{Client, ContentType};
 use Turnstile\Turnstile;
 
 final class TurnstileIntegrationTest extends TestCase {
     public function testVerify(): void {
         $response = (new Turnstile(
             client: new Psr18Client(),
+            secretKey: '1x0000000000000000000000000000000AA',
+        ))
+        ->verify('XXXX.DUMMY.TOKEN.XXXX', '127.0.0.1')
+        ;
+
+        $this->assertTrue($response->success);
+        $this->assertSame(
+            [],
+            $response->errorCodes,
+        );
+        $this->assertSame(
+            ['result_with_testing_key' => true],
+            $response->metadata,
+        );
+    }
+
+    public function testVerifyContentTypeRequestParametersJson(): void {
+        $response = (new Turnstile(
+            client: new Client(
+                httpClient: new Psr18Client(),
+                contentType: ContentType::Json,
+            ),
             secretKey: '1x0000000000000000000000000000000AA',
         ))
         ->verify('XXXX.DUMMY.TOKEN.XXXX', '127.0.0.1')

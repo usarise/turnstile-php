@@ -17,6 +17,14 @@ final class AbstractRequestParametersTest extends TestCase {
             ['test' => 'test'],
             $requestParams->toArray(),
         );
+        $this->assertSame(
+            '{"test":"test"}',
+            json_encode($requestParams),
+        );
+        $this->assertSame(
+            ['test' => 'test'],
+            $requestParams->jsonSerialize(),
+        );
     }
 
     public function testBadToArray(): void {

@@ -9,7 +9,7 @@ use Turnstile\Exception\UnexpectedValueException;
 /**
  * @api
  */
-abstract class RequestParameters implements \Stringable {
+abstract class RequestParameters implements \JsonSerializable, \Stringable {
     /**
      * @return array<string, string>
      */
@@ -31,6 +31,13 @@ abstract class RequestParameters implements \Stringable {
         }
 
         return $result;
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    final public function jsonSerialize(): array {
+        return $this->toArray();
     }
 
     final public function __toString(): string {
