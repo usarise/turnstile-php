@@ -570,6 +570,12 @@ use Turnstile\Error\Codes as Code;
 
 var_dump($response->hasErrorCode(Code::CDATA_MISMATCH));
 ```
+#### With ErrorCodes
+```php
+use Turnstile\Error\Codes as Code;
+
+var_dump($response->withErrorCodes([Code::INTERNAL_ERROR]));
+```
 #### Http Response
 Any implementation `Psr\Http\Message\ResponseInterface`
 ```php
