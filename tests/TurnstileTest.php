@@ -257,6 +257,31 @@ final class TurnstileTest extends TestCase {
         );
     }
 
+    public function testDebugInfo(): void {
+        $turnstile = (new Turnstile(
+            client: $this->getMockHttpClientReturn(
+                '{"success":true}',
+            ),
+            secretKey: '1x0000000000000000000000000000000AA',
+            idempotencyKey: '123e4567-e89b-12d3-a456-426655440000',
+        ));
+
+        ob_start();
+
+        try {
+            var_dump($turnstile);
+        } finally {
+            $dumped = (string) ob_get_clean();
+        }
+
+        foreach ([$dumped, print_r($turnstile, true)] as $output) {
+            $this->assertStringNotContainsString('1x0000000000000000000000000000000AA', $output);
+            $this->assertStringNotContainsString('123e4567-e89b-12d3-a456-426655440000', $output);
+
+            $this->assertStringContainsString('SensitiveParameterValue', $output);
+        }
+    }
+
     public function testVerifyMetadata(): void {
         $response = (new Turnstile(
             client: $this->getMockHttpClientReturn(

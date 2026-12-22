@@ -29,6 +29,17 @@ final class Turnstile implements TurnstileInterface {
         }
     }
 
+    /**
+     * @return array<mixed>
+     */
+    public function __debugInfo(): array {
+        return [
+            ...get_object_vars($this),
+            'secretKey' => new \SensitiveParameterValue($this->secretKey),
+            'idempotencyKey' => new \SensitiveParameterValue($this->idempotencyKey),
+        ];
+    }
+
     #[\NoDiscard]
     public function verify(
         string $token,

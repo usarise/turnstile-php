@@ -93,6 +93,32 @@ final class RequestParametersTest extends TestCase {
         );
     }
 
+    public function testDebugInfo(): void {
+        $requestParams = new RequestParameters(
+            '1x0000000000000000000000000000000AA',
+            'ResponseRequestParameters',
+            'RemoteIpRequestParameters',
+            '123e4567-e89b-12d3-a456-426655440000',
+        );
+
+        ob_start();
+
+        try {
+            var_dump($requestParams);
+        } finally {
+            $dumped = (string) ob_get_clean();
+        }
+
+        foreach ([$dumped, print_r($requestParams, true)] as $output) {
+            $this->assertStringNotContainsString('1x0000000000000000000000000000000AA', $output);
+            $this->assertStringContainsString('ResponseRequestParameters', $output);
+            $this->assertStringContainsString('RemoteIpRequestParameters', $output);
+            $this->assertStringNotContainsString('123e4567-e89b-12d3-a456-426655440000', $output);
+
+            $this->assertStringContainsString('SensitiveParameterValue', $output);
+        }
+    }
+
     #[RequiresPhp('>= 8.2')]
     public function testSecretIsMaskedInStackTrace(): void {
         $exceptionIgnoreArgs = ini_set(
